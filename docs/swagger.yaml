@@ -1,0 +1,55 @@
+basePath: /
+definitions:
+  models.Item:
+    properties:
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      price:
+        type: number
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: This is a sample CRUD API built with Gin and PostgreSQL.
+  title: CRUD API
+  version: "1.0"
+paths:
+  /items:
+    post:
+      consumes:
+      - application/json
+      description: Add a new item to the database
+      parameters:
+      - description: Item to create
+        in: body
+        name: item
+        required: true
+        schema:
+          $ref: '#/definitions/models.Item'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.Item'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Create a new item
+      tags:
+      - items
+swagger: "2.0"
